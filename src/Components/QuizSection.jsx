@@ -226,7 +226,7 @@ const quizData = {
   ],
    9: [
     {
-        id: "q15",
+        id: "q17",
       question: "What does the electronic configuration of an element show?",
       options: [
         { id: "a", text: "Distribution of protons", correct: false },
@@ -237,7 +237,7 @@ const quizData = {
       explanation: "Electronic configuration shows electrons arranged in shells around the nucleus.",
     },
     {
-        id: "q16",
+        id: "q18",
       question: "How many electrons can the first shell (K shell) hold?",
       options: [
         { id: "a", text: "2", correct: true },
