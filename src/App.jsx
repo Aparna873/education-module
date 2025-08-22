@@ -1,12 +1,11 @@
-import AtomicStructureApp from "./Components/AtomicStructureApp"
+import AtomicStructureApp from "./Components/AtomicStructureApp";
 
-function App() 
-{
+function App() {
   return (
     <div>
-        <AtomicStructureApp/>
+      <AtomicStructureApp />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

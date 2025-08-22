@@ -1,5 +1,3 @@
-"use client";
-
 const IsotopesSimulation = ({ highlightedIsotope }) => {
   const isotopes = [
     {
@@ -90,7 +88,6 @@ const IsotopesSimulation = ({ highlightedIsotope }) => {
   );
 };
 
-// Main Isotopes Component
 export default function Isotopes({
   highlightedIsotope,
   setHighlightedIsotope,
@@ -165,23 +162,29 @@ export default function Isotopes({
             Key Facts
           </h3>
           <div className="text-lg">
-          <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p className="text-white">Isotopes have the same atomic number but different mass numbers</p>
-          </div>
-           <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p className="text-white">Hydrogen has three naturally occurring isotopes</p>
-          </div>
-           <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p className="text-white">Protium (H-1) has no neutrons</p>
-          </div>
-          <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p className="text-white">Deuterium (H-2) and Tritium (H-3) have 1 and 2 neutrons
-                respectively</p>
-          </div>
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+              <p className="text-white">
+                Isotopes have the same atomic number but different mass numbers
+              </p>
+            </div>
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+              <p className="text-white">
+                Hydrogen has three naturally occurring isotopes
+              </p>
+            </div>
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+              <p className="text-white">Protium (H-1) has no neutrons</p>
+            </div>
+            <div className="flex items-center space-x-3 mb-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+              <p className="text-white">
+                Deuterium (H-2) and Tritium (H-3) have 1 and 2 neutrons
+                respectively
+              </p>
+            </div>
           </div>
         </div>
       </div>

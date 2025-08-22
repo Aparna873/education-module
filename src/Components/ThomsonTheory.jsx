@@ -1,23 +1,20 @@
-"use client"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 const ThomsonTheory = () => {
-  const [animationActive, setAnimationActive] = useState(true)
-  const [beamPosition, setBeamPosition] = useState("center")
+  const [animationActive, setAnimationActive] = useState(true);
+  const [beamPosition, setBeamPosition] = useState("center");
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setAnimationActive((prev) => !prev)
-      // Cycle through beam positions: center -> up -> down -> center
+      setAnimationActive((prev) => !prev);
       setBeamPosition((prev) => {
-        if (prev === "center") return "up"
-        if (prev === "up") return "down"
-        return "center"
-      })
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [])
+        if (prev === "center") return "up";
+        if (prev === "up") return "down";
+        return "center";
+      });
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 text-white p-6">
@@ -33,8 +30,12 @@ const ThomsonTheory = () => {
 
         <div className="bg-[#111826] rounded-2xl p-8 mb-8">
           <div className="text-center mb-8">
-            <h2 className="text-2xl font-semibold text-yellow-400 mb-2">Cathode Ray Tube Experiment</h2>
-            <p className="text-gray-400">Clean diagram showing electron beam deflection</p>
+            <h2 className="text-2xl font-semibold text-yellow-400 mb-2">
+              Cathode Ray Tube Experiment
+            </h2>
+            <p className="text-gray-400">
+              Clean diagram showing electron beam deflection
+            </p>
           </div>
 
           <div className="flex justify-center mb-8">
@@ -47,19 +48,16 @@ const ThomsonTheory = () => {
                 </span>
               </div>
 
-              {/* Main Tube Body */}
               <div className="absolute left-24 right-24 top-16 bottom-16 bg-gray-700/30 border-2 border-gray-500 rounded-lg">
-                {/* Electron Beam Path */}
                 <div
                   className={`absolute left-8 right-8 h-1 bg-gradient-to-r from-cyan-400 to-green-400 shadow-lg transition-all duration-2000 ease-in-out ${
                     beamPosition === "up"
                       ? "top-8"
                       : beamPosition === "down"
-                        ? "bottom-8"
-                        : "top-1/2 transform -translate-y-1/2"
+                      ? "bottom-8"
+                      : "top-1/2 transform -translate-y-1/2"
                   }`}
                 >
-                  {/* Animated electron particles */}
                   {[...Array(8)].map((_, i) => (
                     <div
                       key={i}
@@ -134,8 +132,8 @@ const ThomsonTheory = () => {
                   beamPosition === "up"
                     ? "top-12"
                     : beamPosition === "down"
-                      ? "bottom-12"
-                      : "top-1/2 transform -translate-y-1/2"
+                    ? "bottom-12"
+                    : "top-1/2 transform -translate-y-1/2"
                 }`}
                 style={{
                   boxShadow: "0 0 20px rgba(255, 255, 255, 0.8)",
@@ -146,49 +144,63 @@ const ThomsonTheory = () => {
 
           <div className="text-center mb-6">
             <p className="text-lg text-gray-300 max-w-4xl mx-auto">
-              The electron beam deflects when electric field is applied between the deflecting coils, proving that
-              cathode rays are negatively charged particles
+              The electron beam deflects when electric field is applied between
+              the deflecting coils, proving that cathode rays are negatively
+              charged particles
             </p>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           <div className="bg-[#111826] rounded-xl p-6">
-            <h3 className="text-xl font-semibold text-green-400 mb-4">Key Observations</h3>
+            <h3 className="text-xl font-semibold text-green-400 mb-4">
+              Key Observations
+            </h3>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-cyan-400 rounded-full"></div>
-                <span className="text-gray-300">Cathode rays travel in straight lines</span>
+                <span className="text-gray-300">
+                  Cathode rays travel in straight lines
+                </span>
               </div>
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-                <span className="text-gray-300">Rays deflect toward positive electrode</span>
+                <span className="text-gray-300">
+                  Rays deflect toward positive electrode
+                </span>
               </div>
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-                <span className="text-gray-300">Rays produce fluorescent glow on screen</span>
+                <span className="text-gray-300">
+                  Rays produce fluorescent glow on screen
+                </span>
               </div>
             </div>
           </div>
 
           <div className="bg-[#111826] rounded-xl p-6">
-            <h3 className="text-xl font-semibold text-orange-400 mb-4">Thomson's Discovery</h3>
+            <h3 className="text-xl font-semibold text-orange-400 mb-4">
+              Thomson's Discovery
+            </h3>
             <div className="space-y-3">
               <div className="bg-[#1e293b] rounded-lg p-3">
                 <p className="text-sm text-gray-300">
-                  <span className="text-blue-400 font-semibold">Electrons:</span> Cathode rays are negatively charged
-                  particles
+                  <span className="text-blue-400 font-semibold">
+                    Electrons:
+                  </span>{" "}
+                  Cathode rays are negatively charged particles
                 </p>
               </div>
               <div className="bg-[#1e293b] rounded-lg p-3">
                 <p className="text-sm text-gray-300">
-                  <span className="text-green-400 font-semibold">Mass:</span> Much lighter than hydrogen atoms
+                  <span className="text-green-400 font-semibold">Mass:</span>{" "}
+                  Much lighter than hydrogen atoms
                 </p>
               </div>
               <div className="bg-[#1e293b] rounded-lg p-3">
                 <p className="text-sm text-gray-300">
-                  <span className="text-purple-400 font-semibold">Impact:</span> Atoms contain smaller subatomic
-                  particles
+                  <span className="text-purple-400 font-semibold">Impact:</span>{" "}
+                  Atoms contain smaller subatomic particles
                 </p>
               </div>
             </div>
@@ -196,7 +208,9 @@ const ThomsonTheory = () => {
         </div>
 
         <div className="bg-[#111826]  rounded-xl p-6">
-          <h3 className="text-xl font-semibold text-blue-400 mb-4">Historical Significance</h3>
+          <h3 className="text-xl font-semibold text-blue-400 mb-4">
+            Historical Significance
+          </h3>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="text-gray-300">
               <p className="mb-2">• First subatomic particle discovered</p>
@@ -210,7 +224,7 @@ const ThomsonTheory = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ThomsonTheory
+export default ThomsonTheory;

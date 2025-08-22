@@ -1,19 +1,17 @@
-"use client"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 const AtomNature = () => {
-  const [activeTab, setActiveTab] = useState("duality")
-  const [selectedQuantumNumber, setSelectedQuantumNumber] = useState(null)
-  const [waveAnimation, setWaveAnimation] = useState(true)
+  const [activeTab, setActiveTab] = useState("duality");
+  const [selectedQuantumNumber, setSelectedQuantumNumber] = useState(null);
+  const [waveAnimation, setWaveAnimation] = useState(true);
 
   // Animation for wave-particle duality
   useEffect(() => {
     const interval = setInterval(() => {
-      setWaveAnimation((prev) => !prev)
-    }, 2000)
-    return () => clearInterval(interval)
-  }, [])
+      setWaveAnimation((prev) => !prev);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
 
   const quantumNumbers = [
     {
@@ -44,7 +42,7 @@ const AtomNature = () => {
       color: "bg-red-500",
       example: "s = +½ (↑) or s = -½ (↓)",
     },
-  ]
+  ];
 
   const subatomicParticles = [
     {
@@ -71,7 +69,7 @@ const AtomNature = () => {
       color: "bg-blue-500",
       role: "Responsible for chemical bonding and properties",
     },
-  ]
+  ];
 
   const DoubleSlitExperiment = () => (
     <div className="relative w-full h-64 bg-gray-900 rounded-lg overflow-hidden">
@@ -109,7 +107,6 @@ const AtomNature = () => {
         </div>
       )}
 
-      {/* Screen */}
       <div className="absolute right-4 top-0 w-8 h-full bg-green-400 rounded">
         <div className="absolute inset-0 bg-gradient-to-b from-green-300 via-green-500 to-green-300 opacity-70"></div>
         <span className="text-xs text-white absolute -right-16 top-1/2 transform -translate-y-1/2">
@@ -117,18 +114,26 @@ const AtomNature = () => {
         </span>
       </div>
     </div>
-  )
+  );
 
   const WaveParticleDuality = () => (
     <div className="flex justify-center items-center space-x-8">
       <div className="text-center">
         <div
-          className={`w-16 h-16 rounded-full ${waveAnimation ? "bg-blue-500" : "bg-transparent border-2 border-blue-500"} 
+          className={`w-16 h-16 rounded-full ${
+            waveAnimation
+              ? "bg-blue-500"
+              : "bg-transparent border-2 border-blue-500"
+          } 
                        transition-all duration-1000 flex items-center justify-center`}
         >
-          {!waveAnimation && <div className="w-4 h-4 bg-blue-500 rounded-full"></div>}
+          {!waveAnimation && (
+            <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+          )}
         </div>
-        <p className="text-sm mt-2 font-medium">{waveAnimation ? "Wave Nature" : "Particle Nature"}</p>
+        <p className="text-sm mt-2 font-medium">
+          {waveAnimation ? "Wave Nature" : "Particle Nature"}
+        </p>
       </div>
 
       <div className="text-4xl text-gray-400">⇄</div>
@@ -152,7 +157,7 @@ const AtomNature = () => {
         <p className="text-sm mt-2 font-medium">Electron</p>
       </div>
     </div>
-  )
+  );
 
   return (
     <div className="min-h-screen bg-gray-900 text-white p-6">
@@ -173,7 +178,9 @@ const AtomNature = () => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-md transition-all duration-300 ${
-                  activeTab === tab.id ? "bg-blue-600 text-white" : "text-gray-300 hover:text-white hover:bg-gray-700"
+                  activeTab === tab.id
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-300 hover:text-white hover:bg-gray-700"
                 }`}
               >
                 {tab.label}
@@ -182,31 +189,40 @@ const AtomNature = () => {
           </div>
         </div>
 
-        {/* Content */}
         {activeTab === "duality" && (
           <div className="space-y-8">
             <div className="bg-gray-800 rounded-xl p-6">
-              <h2 className="text-2xl font-bold mb-4 text-blue-400">Dual Nature of Matter</h2>
+              <h2 className="text-2xl font-bold mb-4 text-blue-400">
+                Dual Nature of Matter
+              </h2>
               <p className="text-gray-300 mb-6">
-                Electrons exhibit both wave and particle properties. This duality was demonstrated through the
-                photoelectric effect and Thomas Young's double-slit experiment.
+                Electrons exhibit both wave and particle properties. This
+                duality was demonstrated through the photoelectric effect and
+                Thomas Young's double-slit experiment.
               </p>
               <WaveParticleDuality />
             </div>
 
             <div className="bg-gray-800 rounded-xl p-6">
-              <h3 className="text-xl font-bold mb-4 text-green-400">Double-Slit Experiment</h3>
+              <h3 className="text-xl font-bold mb-4 text-green-400">
+                Double-Slit Experiment
+              </h3>
               <p className="text-gray-300 mb-4">
-                When electrons pass through two slits, they create an interference pattern, proving their wave nature.
+                When electrons pass through two slits, they create an
+                interference pattern, proving their wave nature.
               </p>
               <DoubleSlitExperiment />
             </div>
 
             <div className="bg-gray-800 rounded-xl p-6">
-              <h3 className="text-xl font-bold mb-4 text-purple-400">De Broglie's Conclusion</h3>
+              <h3 className="text-xl font-bold mb-4 text-purple-400">
+                De Broglie's Conclusion
+              </h3>
               <p className="text-gray-300">
-                Since nature is symmetrical, if light can behave as both wave and particle, then matter should also
-                exhibit wave-particle duality. This led to the concept of matter waves with wavelength λ = h/p.
+                Since nature is symmetrical, if light can behave as both wave
+                and particle, then matter should also exhibit wave-particle
+                duality. This led to the concept of matter waves with wavelength
+                λ = h/p.
               </p>
             </div>
           </div>
@@ -215,9 +231,13 @@ const AtomNature = () => {
         {activeTab === "quantum" && (
           <div className="space-y-6">
             <div className="bg-gray-800 rounded-xl p-6">
-              <h2 className="text-2xl font-bold mb-4 text-blue-400">Quantum Numbers</h2>
+              <h2 className="text-2xl font-bold mb-4 text-blue-400">
+                Quantum Numbers
+              </h2>
               <p className="text-gray-300 mb-6 text-base">
-             Quantum numbers are a set of four numbers that describe the unique state of an electron in an atom, including its energy, shape, orientation, and spin.
+                Quantum numbers are a set of four numbers that describe the
+                unique state of an electron in an atom, including its energy,
+                shape, orientation, and spin.
               </p>
             </div>
 
@@ -226,9 +246,15 @@ const AtomNature = () => {
                 <div
                   key={index}
                   className={`bg-gray-800 rounded-xl p-6 cursor-pointer transition-all duration-300 hover:scale-105 ${
-                    selectedQuantumNumber === index ? "ring-2 ring-blue-500" : ""
+                    selectedQuantumNumber === index
+                      ? "ring-2 ring-blue-500"
+                      : ""
                   }`}
-                  onClick={() => setSelectedQuantumNumber(selectedQuantumNumber === index ? null : index)}
+                  onClick={() =>
+                    setSelectedQuantumNumber(
+                      selectedQuantumNumber === index ? null : index
+                    )
+                  }
                 >
                   <div className="flex items-center mb-3">
                     <div
@@ -241,7 +267,9 @@ const AtomNature = () => {
                   <p className="text-gray-300 mb-2">{qn.description}</p>
                   {selectedQuantumNumber === index && (
                     <div className="mt-4 p-3 bg-gray-700 rounded-lg">
-                      <p className="text-sm text-blue-300">Example: {qn.example}</p>
+                      <p className="text-sm text-blue-300">
+                        Example: {qn.example}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -253,36 +281,50 @@ const AtomNature = () => {
         {activeTab === "particles" && (
           <div className="space-y-6">
             <div className="bg-gray-800 rounded-xl p-6">
-              <h2 className="text-2xl font-bold mb-4 text-blue-400">Subatomic Particles</h2>
+              <h2 className="text-2xl font-bold mb-4 text-blue-400">
+                Subatomic Particles
+              </h2>
               <p className="text-gray-300 mb-6">
-                Atoms are composed of three fundamental particles with distinct properties.
+                Atoms are composed of three fundamental particles with distinct
+                properties.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {subatomicParticles.map((particle, index) => (
-                <div key={index} className="bg-gray-800 rounded-xl p-6 hover:bg-gray-750 transition-colors">
+                <div
+                  key={index}
+                  className="bg-gray-800 rounded-xl p-6 hover:bg-gray-750 transition-colors"
+                >
                   <div className="flex items-center mb-4">
                     <div
                       className={`w-16 h-16 ${particle.color} rounded-full flex items-center justify-center text-white font-bold mr-4`}
                     >
                       {particle.name[0]}
                     </div>
-                    <h3 className="text-xl font-bold text-white">{particle.name}</h3>
+                    <h3 className="text-xl font-bold text-white">
+                      {particle.name}
+                    </h3>
                   </div>
 
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-400">Charge:</span>
-                      <span className="text-white font-medium">{particle.charge}</span>
+                      <span className="text-white font-medium">
+                        {particle.charge}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-400">Mass:</span>
-                      <span className="text-white font-medium text-xs">{particle.mass}</span>
+                      <span className="text-white font-medium text-xs">
+                        {particle.mass}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-400">Location:</span>
-                      <span className="text-white font-medium">{particle.location}</span>
+                      <span className="text-white font-medium">
+                        {particle.location}
+                      </span>
                     </div>
                   </div>
 
@@ -296,7 +338,7 @@ const AtomNature = () => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default AtomNature
+export default AtomNature;

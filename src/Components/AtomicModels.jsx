@@ -1,10 +1,8 @@
-"use client"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 const AtomicModels = () => {
-  const [selectedModel, setSelectedModel] = useState(null)
-  const [animationKey, setAnimationKey] = useState(0)
+  const [selectedModel, setSelectedModel] = useState(null);
+  const [animationKey, setAnimationKey] = useState(0);
 
   const models = [
     {
@@ -43,26 +41,32 @@ const AtomicModels = () => {
       color: "bg-green-500",
       animation: "animate-pulse",
     },
-  ]
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setAnimationKey((prev) => prev + 1)
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [])
+      setAnimationKey((prev) => prev + 1);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const DaltonModel = () => (
     <div className="flex justify-center items-center h-48">
-      <div className={`w-24 h-24 ${models[0].color} rounded-full ${models[0].animation} shadow-lg`}>
-        <div className="w-full h-full flex items-center justify-center text-white font-bold">ATOM</div>
+      <div
+        className={`w-24 h-24 ${models[0].color} rounded-full ${models[0].animation} shadow-lg`}
+      >
+        <div className="w-full h-full flex items-center justify-center text-white font-bold">
+          ATOM
+        </div>
       </div>
     </div>
-  )
+  );
 
   const ThomsonModel = () => (
     <div className="flex justify-center items-center h-48">
-      <div className={`relative w-32 h-32 ${models[1].color} rounded-full ${models[1].animation} shadow-lg opacity-70`}>
+      <div
+        className={`relative w-32 h-32 ${models[1].color} rounded-full ${models[1].animation} shadow-lg opacity-70`}
+      >
         {/* Electrons scattered throughout */}
         <div className="absolute top-4 left-6 w-3 h-3 bg-yellow-400 rounded-full animate-ping"></div>
         <div className="absolute top-8 right-4 w-3 h-3 bg-yellow-400 rounded-full animate-ping delay-100"></div>
@@ -71,13 +75,15 @@ const AtomicModels = () => {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-yellow-400 rounded-full animate-ping delay-150"></div>
       </div>
     </div>
-  )
+  );
 
   const RutherfordModel = () => (
     <div className="flex justify-center items-center h-48">
       <div className="relative">
         {/* Nucleus */}
-        <div className={`w-8 h-8 ${models[2].color} rounded-full shadow-lg animate-pulse`}></div>
+        <div
+          className={`w-8 h-8 ${models[2].color} rounded-full shadow-lg animate-pulse`}
+        ></div>
 
         {/* Electron orbits */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
@@ -93,13 +99,15 @@ const AtomicModels = () => {
         </div>
       </div>
     </div>
-  )
+  );
 
   const BohrModel = () => (
     <div className="flex justify-center items-center h-48">
       <div className="relative">
         {/* Nucleus */}
-        <div className={`w-6 h-6 ${models[3].color} rounded-full shadow-lg animate-pulse`}></div>
+        <div
+          className={`w-6 h-6 ${models[3].color} rounded-full shadow-lg animate-pulse`}
+        ></div>
 
         {/* Energy levels */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
@@ -125,22 +133,22 @@ const AtomicModels = () => {
         </div>
       </div>
     </div>
-  )
+  );
 
   const renderModel = (modelId) => {
     switch (modelId) {
       case "dalton":
-        return <DaltonModel />
+        return <DaltonModel />;
       case "thomson":
-        return <ThomsonModel />
+        return <ThomsonModel />;
       case "rutherford":
-        return <RutherfordModel />
+        return <RutherfordModel />;
       case "bohr":
-        return <BohrModel />
+        return <BohrModel />;
       default:
-        return <DaltonModel />
+        return <DaltonModel />;
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-[#111826] text-white p-6">
@@ -151,7 +159,8 @@ const AtomicModels = () => {
             Atomic Models: Evolution of Atomic Theory
           </h1>
           <p className="text-gray-300 text-lg">
-            Understanding how our knowledge of atomic structure developed over centuries
+            Understanding how our knowledge of atomic structure developed over
+            centuries
           </p>
         </div>
 
@@ -159,12 +168,21 @@ const AtomicModels = () => {
         <div className="mb-12">
           <div className="flex pt-6 justify-center items-center space-x-8 overflow-x-auto pb-4">
             {models.map((model, index) => (
-              <div key={model.id} className="flex flex-col items-center min-w-max">
+              <div
+                key={model.id}
+                className="flex flex-col items-center min-w-max"
+              >
                 <div
-                  className={`w-16 h-16 ${model.color} rounded-full flex items-center justify-center cursor-pointer transform transition-all duration-300 hover:scale-110 ${selectedModel === model.id ? "ring-4 ring-white" : ""} ${model.animation}`}
+                  className={`w-16 h-16 ${
+                    model.color
+                  } rounded-full flex items-center justify-center cursor-pointer transform transition-all duration-300 hover:scale-110 ${
+                    selectedModel === model.id ? "ring-4 ring-white" : ""
+                  } ${model.animation}`}
                   onClick={() => setSelectedModel(model.id)}
                 >
-                  <span className="text-white font-bold text-sm">{model.year}</span>
+                  <span className="text-white font-bold text-sm">
+                    {model.year}
+                  </span>
                 </div>
                 <div className="text-center mt-2">
                   <p className="text-sm font-semibold">{model.scientist}</p>
@@ -182,9 +200,15 @@ const AtomicModels = () => {
           {/* Animation Area */}
           <div className="bg-[#1e293b] rounded-xl p-6 border border-gray-700">
             <h3 className="text-xl font-semibold mb-4 text-center">
-              {selectedModel ? models.find((m) => m.id === selectedModel)?.name : "Select a Model"}
+              {selectedModel
+                ? models.find((m) => m.id === selectedModel)?.name
+                : "Select a Model"}
             </h3>
-            <div key={animationKey}>{selectedModel ? renderModel(selectedModel) : renderModel("dalton")}</div>
+            <div key={animationKey}>
+              {selectedModel
+                ? renderModel(selectedModel)
+                : renderModel("dalton")}
+            </div>
           </div>
 
           {/* Model Information */}
@@ -193,11 +217,13 @@ const AtomicModels = () => {
             {selectedModel ? (
               <div className="space-y-4">
                 {(() => {
-                  const model = models.find((m) => m.id === selectedModel)
+                  const model = models.find((m) => m.id === selectedModel);
                   return (
                     <>
                       <div>
-                        <h4 className="font-semibold text-blue-400">Scientist:</h4>
+                        <h4 className="font-semibold text-blue-400">
+                          Scientist:
+                        </h4>
                         <p>{model.scientist}</p>
                       </div>
                       <div>
@@ -205,15 +231,19 @@ const AtomicModels = () => {
                         <p>{model.year}</p>
                       </div>
                       <div>
-                        <h4 className="font-semibold text-blue-400">Key Concept:</h4>
+                        <h4 className="font-semibold text-blue-400">
+                          Key Concept:
+                        </h4>
                         <p>{model.description}</p>
                       </div>
                     </>
-                  )
+                  );
                 })()}
               </div>
             ) : (
-              <p className="text-gray-400">Click on a timeline point to learn about that atomic model</p>
+              <p className="text-gray-400">
+                Click on a timeline point to learn about that atomic model
+              </p>
             )}
           </div>
         </div>
@@ -223,11 +253,15 @@ const AtomicModels = () => {
           {models.map((model) => (
             <div
               key={model.id}
-              className={`bg-[#1e293b] rounded-xl p-4 border border-gray-700 cursor-pointer transform transition-all duration-300 hover:scale-105 ${selectedModel === model.id ? "ring-2 ring-blue-400" : ""}`}
+              className={`bg-[#1e293b] rounded-xl p-4 border border-gray-700 cursor-pointer transform transition-all duration-300 hover:scale-105 ${
+                selectedModel === model.id ? "ring-2 ring-blue-400" : ""
+              }`}
               onClick={() => setSelectedModel(model.id)}
             >
               <div className="text-center">
-                <div className={`w-12 h-12 ${model.color} rounded-full mx-auto mb-3 ${model.animation}`}></div>
+                <div
+                  className={`w-12 h-12 ${model.color} rounded-full mx-auto mb-3 ${model.animation}`}
+                ></div>
                 <h4 className="font-semibold text-sm mb-1">{model.name}</h4>
                 <p className="text-xs text-gray-400">{model.scientist}</p>
                 <p className="text-xs text-gray-500">{model.year}</p>
@@ -238,40 +272,43 @@ const AtomicModels = () => {
 
         {/* Key Facts */}
         <div className="mt-12 bg-[#1e293b] rounded-xl p-6 border border-gray-700">
-          <h3 className="text-2xl font-semibold mb-4 text-blue-400">Evolution Timeline</h3>
+          <h3 className="text-2xl font-semibold mb-4 text-blue-400">
+            Evolution Timeline
+          </h3>
           <div className="space-y-3">
             <div className="flex items-center space-x-3">
               <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
               <p>
-                <span className="font-semibold">1803:</span> Dalton proposed atoms as indivisible solid spheres
+                <span className="font-semibold">1803:</span> Dalton proposed
+                atoms as indivisible solid spheres
               </p>
             </div>
             <div className="flex items-center space-x-3">
               <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
               <p>
-                <span className="font-semibold">1897:</span> Thomson discovered electrons and proposed the "plum
-                pudding" model
+                <span className="font-semibold">1897:</span> Thomson discovered
+                electrons and proposed the "plum pudding" model
               </p>
             </div>
             <div className="flex items-center space-x-3">
               <div className="w-3 h-3 bg-red-500 rounded-full"></div>
               <p>
-                <span className="font-semibold">1911:</span> Rutherford discovered the nucleus through gold foil
-                experiment
+                <span className="font-semibold">1911:</span> Rutherford
+                discovered the nucleus through gold foil experiment
               </p>
             </div>
             <div className="flex items-center space-x-3">
               <div className="w-3 h-3 bg-green-500 rounded-full"></div>
               <p>
-                <span className="font-semibold">1913:</span> Bohr introduced quantized energy levels for electrons
+                <span className="font-semibold">1913:</span> Bohr introduced
+                quantized energy levels for electrons
               </p>
             </div>
           </div>
         </div>
-        
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default AtomicModels
+export default AtomicModels;

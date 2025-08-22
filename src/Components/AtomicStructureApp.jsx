@@ -128,8 +128,7 @@ export default function AtomicStructureApp() {
             </div>
           </div>
         </div>
-
-        {/* Bottom Topic Dots */}
+        
         <div className="text-center py-6 border-t border-slate-700">
           <div className="text-sm text-gray-400 mb-2">
             Topic {currentTopic + 1} of {topics.length}

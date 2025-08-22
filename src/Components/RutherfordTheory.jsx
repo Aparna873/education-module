@@ -1,11 +1,9 @@
-"use client"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 const RutherfordTheory = () => {
-  const [activeTab, setActiveTab] = useState("experiment")
-  const [particles, setParticles] = useState([])
-  const [isRunning, setIsRunning] = useState(false)
+  const [activeTab, setActiveTab] = useState("experiment");
+  const [particles, setParticles] = useState([]);
+  const [isRunning, setIsRunning] = useState(false);
 
   // Generate alpha particles for the gold foil experiment
   useEffect(() => {
@@ -17,16 +15,16 @@ const RutherfordTheory = () => {
           y: Math.random() * 300 + 50,
           vx: 2,
           vy: 0,
-          deflected: Math.random() < 0.1, // 10% chance of deflection
-          strongDeflection: Math.random() < 0.001, // 0.1% chance of strong deflection
-        }
+          deflected: Math.random() < 0.1,
+          strongDeflection: Math.random() < 0.001,
+        };
 
-        setParticles((prev) => [...prev.slice(-20), newParticle])
-      }, 200)
+        setParticles((prev) => [...prev.slice(-20), newParticle]);
+      }, 200);
 
-      return () => clearInterval(interval)
+      return () => clearInterval(interval);
     }
-  }, [isRunning, activeTab])
+  }, [isRunning, activeTab]);
 
   // Animate particles
   useEffect(() => {
@@ -35,16 +33,15 @@ const RutherfordTheory = () => {
         setParticles((prev) =>
           prev
             .map((particle) => {
-              const newX = particle.x + particle.vx
-              const newY = particle.y + particle.vy
+              const newX = particle.x + particle.vx;
+              const newY = particle.y + particle.vy;
 
-              // Gold foil interaction at x = 300
               if (newX >= 300 && newX <= 320) {
                 if (particle.strongDeflection) {
-                  particle.vx = -particle.vx // 180° deflection
-                  particle.vy = (Math.random() - 0.5) * 2
+                  particle.vx = -particle.vx;
+                  particle.vy = (Math.random() - 0.5) * 2;
                 } else if (particle.deflected) {
-                  particle.vy += (Math.random() - 0.5) * 1 // Small deflection
+                  particle.vy += (Math.random() - 0.5) * 1;
                 }
               }
 
@@ -52,25 +49,25 @@ const RutherfordTheory = () => {
                 ...particle,
                 x: newX,
                 y: newY,
-              }
+              };
             })
-            .filter((particle) => particle.x < 600 && particle.x > -50),
-        )
-      }, 50)
+            .filter((particle) => particle.x < 600 && particle.x > -50)
+        );
+      }, 50);
 
-      return () => clearInterval(animationInterval)
+      return () => clearInterval(animationInterval);
     }
-  }, [isRunning])
+  }, [isRunning]);
 
   const OrbitingElectrons = () => {
-    const [rotation, setRotation] = useState(0)
+    const [rotation, setRotation] = useState(0);
 
     useEffect(() => {
       const interval = setInterval(() => {
-        setRotation((prev) => (prev + 2) % 360)
-      }, 50)
-      return () => clearInterval(interval)
-    }, [])
+        setRotation((prev) => (prev + 2) % 360);
+      }, 50);
+      return () => clearInterval(interval);
+    }, []);
 
     return (
       <div className="relative w-80 h-80 mx-auto">
@@ -84,7 +81,10 @@ const RutherfordTheory = () => {
 
         {/* Electron orbits */}
         {[80, 120, 160].map((radius, index) => (
-          <div key={index} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+          <div
+            key={index}
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          >
             <div
               className="border-2 border-dashed border-gray-400 rounded-full"
               style={{
@@ -107,8 +107,8 @@ const RutherfordTheory = () => {
           </div>
         ))}
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#111826] text-white p-6">
@@ -119,8 +119,8 @@ const RutherfordTheory = () => {
             Rutherford's Atomic Model (1911)
           </h1>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-            Ernest Rutherford's gold foil experiment revolutionized our understanding of atomic structure by discovering
-            the nucleus.
+            Ernest Rutherford's gold foil experiment revolutionized our
+            understanding of atomic structure by discovering the nucleus.
           </p>
         </div>
 
@@ -130,7 +130,9 @@ const RutherfordTheory = () => {
             <button
               onClick={() => setActiveTab("experiment")}
               className={`px-6 py-3 rounded-md font-medium transition-all ${
-                activeTab === "experiment" ? "bg-blue-600 text-white" : "text-gray-400 hover:text-white"
+                activeTab === "experiment"
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-400 hover:text-white"
               }`}
             >
               Gold Foil Experiment
@@ -138,7 +140,9 @@ const RutherfordTheory = () => {
             <button
               onClick={() => setActiveTab("model")}
               className={`px-6 py-3 rounded-md font-medium transition-all ${
-                activeTab === "model" ? "bg-blue-600 text-white" : "text-gray-400 hover:text-white"
+                activeTab === "model"
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-400 hover:text-white"
               }`}
             >
               Nuclear Model
@@ -152,11 +156,15 @@ const RutherfordTheory = () => {
             {/* Experiment Simulation */}
             <div className="bg-gray-800 rounded-xl p-6">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl font-bold text-yellow-400">Alpha Ray Scattering Experiment</h3>
+                <h3 className="text-xl font-bold text-yellow-400">
+                  Alpha Ray Scattering Experiment
+                </h3>
                 <button
                   onClick={() => setIsRunning(!isRunning)}
                   className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    isRunning ? "bg-red-600 hover:bg-red-700" : "bg-green-600 hover:bg-green-700"
+                    isRunning
+                      ? "bg-red-600 hover:bg-red-700"
+                      : "bg-green-600 hover:bg-green-700"
                   }`}
                 >
                   {isRunning ? "Stop" : "Start"} Experiment
@@ -201,21 +209,35 @@ const RutherfordTheory = () => {
             {/* Observations */}
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-green-900/30 border border-green-500 rounded-xl p-6">
-                <div className="text-green-400 text-xl font-bold mb-2">Most Particles</div>
-                <div className="text-green-300 mb-2">Passed straight through</div>
-                <div className="text-gray-300 text-sm">Indicating that most of the atom is empty space</div>
+                <div className="text-green-400 text-xl font-bold mb-2">
+                  Most Particles
+                </div>
+                <div className="text-green-300 mb-2">
+                  Passed straight through
+                </div>
+                <div className="text-gray-300 text-sm">
+                  Indicating that most of the atom is empty space
+                </div>
               </div>
 
               <div className="bg-yellow-900/30 border border-yellow-500 rounded-xl p-6">
-                <div className="text-yellow-400 text-xl font-bold mb-2">Few Particles</div>
+                <div className="text-yellow-400 text-xl font-bold mb-2">
+                  Few Particles
+                </div>
                 <div className="text-yellow-300 mb-2">Were deflected</div>
-                <div className="text-gray-300 text-sm">Suggesting repulsion from positive charges</div>
+                <div className="text-gray-300 text-sm">
+                  Suggesting repulsion from positive charges
+                </div>
               </div>
 
               <div className="bg-red-900/30 border border-red-500 rounded-xl p-6">
-                <div className="text-red-400 text-xl font-bold mb-2">1 in 1000</div>
+                <div className="text-red-400 text-xl font-bold mb-2">
+                  1 in 1000
+                </div>
                 <div className="text-red-300 mb-2">Bounced back (180°)</div>
-                <div className="text-gray-300 text-sm">Revealing a dense, positive nucleus</div>
+                <div className="text-gray-300 text-sm">
+                  Revealing a dense, positive nucleus
+                </div>
               </div>
             </div>
           </div>
@@ -225,12 +247,16 @@ const RutherfordTheory = () => {
           <div className="space-y-8">
             {/* Nuclear Model Visualization */}
             <div className="bg-gray-800 rounded-xl p-6">
-              <h3 className="text-2xl font-bold text-yellow-400 mb-6 text-center">Rutherford's Nuclear Model</h3>
+              <h3 className="text-2xl font-bold text-yellow-400 mb-6 text-center">
+                Rutherford's Nuclear Model
+              </h3>
               <OrbitingElectrons />
 
               <div className="mt-8 grid md:grid-cols-2 gap-6">
                 <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
-                  <h4 className="text-red-400 font-bold text-lg  mb-2">Nucleus</h4>
+                  <h4 className="text-red-400 font-bold text-lg  mb-2">
+                    Nucleus
+                  </h4>
                   <ul className="text-gray-300 text-base space-y-1">
                     <li>• Contains most of the atom's mass</li>
                     <li>• Positively charged (protons)</li>
@@ -240,7 +266,9 @@ const RutherfordTheory = () => {
                 </div>
 
                 <div className="bg-green-900/20 border border-green-500 rounded-lg p-4">
-                  <h4 className="text-green-400 text-lg font-bold mb-2">Electrons</h4>
+                  <h4 className="text-green-400 text-lg font-bold mb-2">
+                    Electrons
+                  </h4>
                   <ul className="text-gray-300 text-base space-y-1">
                     <li>• Orbit around the nucleus</li>
                     <li>• Negatively charged</li>
@@ -253,21 +281,29 @@ const RutherfordTheory = () => {
 
             {/* Limitations */}
             <div className="bg-gray-800 rounded-xl p-6">
-              <h3 className="text-2xl font-bold text-orange-400 mb-4">Limitations of Rutherford's Model</h3>
+              <h3 className="text-2xl font-bold text-orange-400 mb-4">
+                Limitations of Rutherford's Model
+              </h3>
               <div className="space-y-4">
                 <div className="bg-orange-900/20 border border-orange-500 rounded-lg p-4">
-                  <h4 className="text-orange-400 font-bold mb-2 text-lg ">Stability Problem</h4>
+                  <h4 className="text-orange-400 font-bold mb-2 text-lg ">
+                    Stability Problem
+                  </h4>
                   <p className="text-gray-300 text-base">
-                    According to classical physics, orbiting electrons should lose energy and spiral into the nucleus,
-                    making atoms unstable. But atoms are stable in reality.
+                    According to classical physics, orbiting electrons should
+                    lose energy and spiral into the nucleus, making atoms
+                    unstable. But atoms are stable in reality.
                   </p>
                 </div>
 
                 <div className="bg-orange-900/20 border border-orange-500 rounded-lg p-4">
-                  <h4 className="text-orange-400 font-bold mb-2 text-lg ">Spectrum Problem</h4>
+                  <h4 className="text-orange-400 font-bold mb-2 text-lg ">
+                    Spectrum Problem
+                  </h4>
                   <p className="text-gray-300 text-base">
-                    The model predicted a continuous spectrum, but experiments showed atoms emit line spectra,
-                    indicating specific energy levels.
+                    The model predicted a continuous spectrum, but experiments
+                    showed atoms emit line spectra, indicating specific energy
+                    levels.
                   </p>
                 </div>
               </div>
@@ -276,7 +312,7 @@ const RutherfordTheory = () => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default RutherfordTheory
+export default RutherfordTheory;

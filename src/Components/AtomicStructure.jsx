@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect } from "react";
 
 // Atom Simulation Component
@@ -189,7 +187,6 @@ export default function AtomicStructure() {
   return (
     <div className="min-h-screen bg-[#111826] text-white p-6">
       <div className="max-w-6xl mx-auto">
-
         <div className="grid lg:grid-cols-2 gap-8 ">
           {/* Left Column - Introduction and Simulation */}
           <div className="space-y-6">
@@ -258,30 +255,30 @@ export default function AtomicStructure() {
               <h3 className="text-2xl font-semibold mb-4 text-blue-400">
                 Key Facts
               </h3>
-<div className="text-lg space-y-2">
-              {/* First Fact */}
-              <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p>Atoms are mostly empty space</p>
-              </div>
+              <div className="text-lg space-y-2">
+                {/* First Fact */}
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+                  <p>Atoms are mostly empty space</p>
+                </div>
 
-              {/* Second Fact */}
-              <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p>The nucleus contains 99.9% of the atom's mass</p>
-              </div>
+                {/* Second Fact */}
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+                  <p>The nucleus contains 99.9% of the atom's mass</p>
+                </div>
 
-              {/* Third Fact */}
-              <div className="flex items-center space-x-3 mb-2">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p>Electrons determine chemical properties</p>
-              </div>
+                {/* Third Fact */}
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+                  <p>Electrons determine chemical properties</p>
+                </div>
 
-              {/* Fourth Fact */}
-              <div className="flex items-center space-x-3">
-                <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
-                <p>Atomic number = Number of protons</p>
-              </div>
+                {/* Fourth Fact */}
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-pink-500 rounded-full"></div>
+                  <p>Atomic number = Number of protons</p>
+                </div>
               </div>
             </div>
           </div>

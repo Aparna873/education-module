@@ -1,10 +1,8 @@
-"use client"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 const DaltonTheory = () => {
-  const [selectedPrinciple, setSelectedPrinciple] = useState(null)
-  const [animatedAtoms, setAnimatedAtoms] = useState([])
+  const [selectedPrinciple, setSelectedPrinciple] = useState(null);
+  const [animatedAtoms, setAnimatedAtoms] = useState([]);
 
   const principles = [
     {
@@ -17,34 +15,38 @@ const DaltonTheory = () => {
     {
       id: 2,
       title: "Atoms are indivisible and indestructible",
-      description: "Atoms cannot be broken down into smaller parts and cannot be destroyed in chemical reactions.",
+      description:
+        "Atoms cannot be broken down into smaller parts and cannot be destroyed in chemical reactions.",
       color: "bg-green-500",
     },
     {
       id: 3,
       title: "All atoms of an element are identical",
-      description: "Atoms of the same element have identical mass and properties.",
+      description:
+        "Atoms of the same element have identical mass and properties.",
       color: "bg-purple-500",
     },
     {
       id: 4,
       title: "Atoms of different elements differ",
-      description: "Different elements have atoms with different sizes and masses.",
+      description:
+        "Different elements have atoms with different sizes and masses.",
       color: "bg-orange-500",
     },
     {
       id: 5,
       title: "Chemical reactions rearrange atoms",
-      description: "In chemical reactions, atoms are rearranged but not created or destroyed.",
+      description:
+        "In chemical reactions, atoms are rearranged but not created or destroyed.",
       color: "bg-red-500",
     },
-  ]
+  ];
 
   const limitations = [
     "Could not account for the existence of isotopes",
     "Did not explain the atom's internal structure",
     "Later discoveries showed atoms are divisible",
-  ]
+  ];
 
   useEffect(() => {
     // Generate random atoms for background animation
@@ -53,11 +55,13 @@ const DaltonTheory = () => {
       x: Math.random() * 100,
       y: Math.random() * 100,
       size: Math.random() * 20 + 10,
-      color: ["bg-blue-400", "bg-green-400", "bg-purple-400", "bg-orange-400"][Math.floor(Math.random() * 4)],
+      color: ["bg-blue-400", "bg-green-400", "bg-purple-400", "bg-orange-400"][
+        Math.floor(Math.random() * 4)
+      ],
       animationDelay: Math.random() * 2,
-    }))
-    setAnimatedAtoms(atoms)
-  }, [])
+    }));
+    setAnimatedAtoms(atoms);
+  }, []);
 
   const AtomVisualization = () => (
     <div className="relative w-full h-64 bg-gray-800 rounded-lg overflow-hidden mb-6">
@@ -101,7 +105,9 @@ const DaltonTheory = () => {
       </div>
 
       {/* Floating text */}
-      <div className="absolute top-4 left-4 text-blue-300 text-sm animate-fade-in">"Atoms are indivisible"</div>
+      <div className="absolute top-4 left-4 text-blue-300 text-sm animate-fade-in">
+        "Atoms are indivisible"
+      </div>
       <div
         className="absolute bottom-4 right-4 text-green-300 text-sm animate-fade-in"
         style={{ animationDelay: "1s" }}
@@ -109,7 +115,7 @@ const DaltonTheory = () => {
         "Like tiny billiard balls"
       </div>
     </div>
-  )
+  );
 
   return (
     <div className="min-h-screen bg-[#111826] text-white p-6">
@@ -120,7 +126,8 @@ const DaltonTheory = () => {
             Dalton's Atomic Theory (1803)
           </h1>
           <p className="text-gray-300 text-lg">
-            John Dalton's groundbreaking theory that laid the foundation for modern atomic science
+            John Dalton's groundbreaking theory that laid the foundation for
+            modern atomic science
           </p>
         </div>
 
@@ -129,7 +136,9 @@ const DaltonTheory = () => {
 
         {/* Principles Section */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold mb-6 text-blue-400">Five Key Principles</h2>
+          <h2 className="text-2xl font-bold mb-6 text-blue-400">
+            Five Key Principles
+          </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {principles.map((principle) => (
               <div
@@ -139,15 +148,23 @@ const DaltonTheory = () => {
                     ? "border-yellow-400 bg-[#1e293b]"
                     : "border-gray-600 bg-gray-800/50 hover:border-gray-500"
                 }`}
-                onClick={() => setSelectedPrinciple(selectedPrinciple === principle.id ? null : principle.id)}
+                onClick={() =>
+                  setSelectedPrinciple(
+                    selectedPrinciple === principle.id ? null : principle.id
+                  )
+                }
               >
                 <div className="flex items-center mb-2">
-                  <div className={`w-4 h-4 rounded-full ${principle.color} mr-3 animate-pulse`}></div>
+                  <div
+                    className={`w-4 h-4 rounded-full ${principle.color} mr-3 animate-pulse`}
+                  ></div>
                   <span className="font-semibold text-sm">{principle.id}</span>
                 </div>
                 <h3 className="font-bold text-white mb-2">{principle.title}</h3>
                 {selectedPrinciple === principle.id && (
-                  <p className="text-gray-300 text-sm animate-fade-in">{principle.description}</p>
+                  <p className="text-gray-300 text-sm animate-fade-in">
+                    {principle.description}
+                  </p>
                 )}
               </div>
             ))}
@@ -156,7 +173,9 @@ const DaltonTheory = () => {
 
         {/* Laws Explained */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold mb-4 text-green-400">Laws Explained by Dalton's Theory</h2>
+          <h2 className="text-2xl font-bold mb-4 text-green-400">
+            Laws Explained by Dalton's Theory
+          </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {[
               "Law of Conservation of Mass",
@@ -179,7 +198,9 @@ const DaltonTheory = () => {
 
         {/* Limitations */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold mb-4 text-red-400">Limitations of Dalton's Theory</h2>
+          <h2 className="text-2xl font-bold mb-4 text-red-400">
+            Limitations of Dalton's Theory
+          </h2>
           <div className="space-y-3">
             {limitations.map((limitation, index) => (
               <div
@@ -197,24 +218,38 @@ const DaltonTheory = () => {
 
         {/* Historical Context */}
         <div className="bg-[#1e293b] rounded-lg p-6 border border-yellow-500/30">
-          <h2 className="text-2xl font-bold mb-4 text-yellow-400">Historical Impact</h2>
+          <h2 className="text-2xl font-bold mb-4 text-yellow-400">
+            Historical Impact
+          </h2>
           <p className="text-gray-300 leading-relaxed">
-            John Dalton's atomic theory, proposed in 1803, was revolutionary for its time. It provided the first
-            scientific explanation for the behavior of matter and laid the groundwork for modern chemistry. Although
-            later discoveries revealed some limitations, Dalton's work remains fundamental to our understanding of
-            atomic structure and chemical reactions.
+            John Dalton's atomic theory, proposed in 1803, was revolutionary for
+            its time. It provided the first scientific explanation for the
+            behavior of matter and laid the groundwork for modern chemistry.
+            Although later discoveries revealed some limitations, Dalton's work
+            remains fundamental to our understanding of atomic structure and
+            chemical reactions.
           </p>
         </div>
       </div>
 
       <style jsx>{`
         @keyframes spin-slow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
         }
         @keyframes fade-in {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
         .animate-spin-slow {
           animation: spin-slow 8s linear infinite;
@@ -224,7 +259,7 @@ const DaltonTheory = () => {
         }
       `}</style>
     </div>
-  )
-}
+  );
+};
 
-export default DaltonTheory
+export default DaltonTheory;
